@@ -9,7 +9,7 @@ public class Product {
             throw new IllegalArgumentException("Имя продукта не должно быть пустым.");
         }
         if (priceProduct < 0) {
-            throw new IllegalArgumentException("Цена не должна быть отрицательной.");
+            throw new IllegalArgumentException(" Цена не должна быть отрицательной.");
         }
 
         this.nameProduct = nameProduct;

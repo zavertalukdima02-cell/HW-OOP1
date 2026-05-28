@@ -31,27 +31,27 @@ public class App {
 
         System.out.println("Task 4. Общая стоимость корзины:");
         int totalCost = basket.getTotalCost();
-        System.out.println("   Общая стоимость: " + totalCost + " руб.");
+        System.out.println(" Общая стоимость: " + totalCost + " руб.");
         System.out.println();
 
         System.out.println("Task 5. Поиск существующего товара:");
         boolean hasApple = basket.containsProduct("Яблоко");
         boolean hasBread = basket.containsProduct("Хлеб");
-        System.out.println("   Яблоко в корзине: " + hasApple);
-        System.out.println("   Хлеб в корзине: " + hasBread);
+        System.out.println(" Яблоко в корзине: " + hasApple);
+        System.out.println(" Хлеб в корзине: " + hasBread);
         System.out.println();
 
         System.out.println("Task 6. Поиск отсутствующего товара:");
         boolean hasBanana = basket.containsProduct("Банан");
         boolean hasOrange = basket.containsProduct("Апельсин");
-        System.out.println("   Банан в корзине: " + hasBanana);
-        System.out.println("   Апельсин в корзине: " + hasOrange);
+        System.out.println(" Банан в корзине: " + hasBanana);
+        System.out.println(" Апельсин в корзине: " + hasOrange);
         System.out.println();
 
         System.out.println("Task 7. Очистка корзины:");
         basket.clearBasket();
-        System.out.println("   Корзина очищена");
-        System.out.println("   Количество продуктов после очистки: " + basket.getProductCount());
+        System.out.println(" Корзина очищена");
+        System.out.println(" Количество продуктов после очистки: " + basket.getProductCount());
         System.out.println();
 
 
@@ -61,11 +61,11 @@ public class App {
 
         System.out.println("Task 9. Стоимость пустой корзины:");
         int emptyCost = basket.getTotalCost();
-        System.out.println("   Стоимость пустой корзины: " + emptyCost + " руб.");
+        System.out.println("  Стоимость пустой корзины: " + emptyCost + " руб.");
         System.out.println();
 
         System.out.println("Task 10. Поиск в пустой корзине:");
         boolean searchInEmpty = basket.containsProduct("Яблоко");
-        System.out.println("   Поиск 'Яблоко' в пустой корзине: " + searchInEmpty);
+        System.out.println("  Поиск 'Яблоко' в пустой корзине: " + searchInEmpty);
     }
 }

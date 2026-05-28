@@ -37,7 +37,7 @@ public class ProductBasket {
 
     public void printBasketContents() {
         if (productCount == 0) {
-            System.out.println("В корзине пусто.");
+            System.out.println(" В корзине пусто.");
             return;
         }
         for (int i = 0; i < productCount; i++) {
