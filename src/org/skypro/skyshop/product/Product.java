@@ -1,26 +1,30 @@
 package org.skypro.skyshop.product;
 
-public class Product {
-    private String nameProduct;
-    private int priceProduct;
 
-    public Product(String nameProduct, int priceProduct) {
-        if (nameProduct == null || nameProduct.trim().isEmpty()) {
-            throw new IllegalArgumentException("Имя продукта не должно быть пустым.");
-        }
-        if (priceProduct < 0) {
-            throw new IllegalArgumentException(" Цена не должна быть отрицательной.");
-        }
+public abstract class Product {
+    protected String name;
 
-        this.nameProduct = nameProduct;
-        this.priceProduct = priceProduct;
+    public Product(String name) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Название продукта должно быть указано!");
+        }
+        this.name = name;
     }
 
-    public String getNameProduct() {
-        return nameProduct;
+    public int getPrice() {
+        return 0;
     }
 
-    public int getPriceProduct() {
-        return priceProduct;
+    public String getName() {
+        return name;
+    }
+
+    @Override
+    public String toString() {
+        return "Продукт: " + name;
+    }
+
+    public boolean isSpecial() {
+        return false;
     }
 }
