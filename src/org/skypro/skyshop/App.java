@@ -5,7 +5,10 @@ import org.skypro.skyshop.product.Product;
 import org.skypro.skyshop.product.SimpleProduct;
 import org.skypro.skyshop.product.DiscountedProduct;
 import org.skypro.skyshop.product.FixPriceProduct;
-
+import org.skypro.skyshop.search.BestResultNotFound;
+import org.skypro.skyshop.search.SearchEngine;
+import org.skypro.skyshop.search.Searchable;
+import org.skypro.skyshop.website.Article;
 
 public class App {
     public static void main(String[] args) {
@@ -41,5 +44,42 @@ public class App {
         basket.listBasket();
         System.out.println(" ");
 
+
+        System.out.println("ООП. Полиморфизм. Интерфейсы");
+
+        SearchEngine searchEngine = new SearchEngine(8);
+
+        Article article1 = new Article("Что-то о производителей продуктов", "Текст о производителей продуктов");
+        Article article2 = new Article("Что-то о продуктах", "Текст о продуктах");
+
+        searchEngine.add(milk1);
+        searchEngine.add(candy1);
+        searchEngine.add(melon1);
+        searchEngine.add(petFood1);
+        searchEngine.add(chocolate1);
+        searchEngine.add(candy2);
+        searchEngine.add(article1);
+        searchEngine.add(article2);
+        System.out.println(" ");
+        Searchable[] searchables = searchEngine.search("а");
+        for (Searchable searchable : searchables) {
+            if (searchable != null) {
+                System.out.println(searchable.getStringRepresentation());
+            }
+        }
+        System.out.println(" ");
+        System.out.println(milk1.getStringRepresentation());
+        System.out.println(" ");
+        try {
+            System.out.println(searchEngine.getSearchTerm("о").getStringRepresentation());
+        } catch (BestResultNotFound e) {
+            System.out.println("Не было найдено лучшего результата по Вашему запросу !");
+        }
+        System.out.println(" ");
+        try {
+            System.out.println(searchEngine.getSearchTerm("Матрас").getStringRepresentation());
+        } catch (BestResultNotFound e) {
+            System.out.println("Не было найдено лучшего результата по Вашему запросу !");
+        }
     }
 }
