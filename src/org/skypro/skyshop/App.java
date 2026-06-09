@@ -9,7 +9,6 @@ import org.skypro.skyshop.search.BestResultNotFound;
 import org.skypro.skyshop.search.SearchEngine;
 import org.skypro.skyshop.search.Searchable;
 import org.skypro.skyshop.website.Article;
-
 public class App {
     public static void main(String[] args) {
         //Исключения в Java

@@ -49,7 +49,6 @@ public class ProductBasket {
         }
         return false;
     }
-
     public void emptyBasket() {
         for (int i = 0; i < basket.length; i++) {
             basket[i] = null;

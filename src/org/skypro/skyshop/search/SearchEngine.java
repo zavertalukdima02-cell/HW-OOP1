@@ -2,7 +2,6 @@ package org.skypro.skyshop.search;
 
 public class SearchEngine {
     public Searchable[] searchablesObjects;
-
     public SearchEngine(int n) {
         this.searchablesObjects = new Searchable[n];
     }

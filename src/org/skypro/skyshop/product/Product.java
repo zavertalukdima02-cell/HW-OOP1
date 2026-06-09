@@ -4,7 +4,6 @@ import org.skypro.skyshop.search.Searchable;
 
 public abstract class Product implements Searchable {
     protected String name;
-
     public Product(String name) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Название продукта должно быть указано!");

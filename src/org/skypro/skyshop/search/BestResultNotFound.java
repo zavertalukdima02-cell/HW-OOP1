@@ -3,7 +3,6 @@ package org.skypro.skyshop.search;
 public class BestResultNotFound extends Exception {
 
     public String name;
-
     public BestResultNotFound(String name) {
         super(name);
     }

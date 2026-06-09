@@ -5,7 +5,6 @@ public class DiscountedProduct extends Product{
     private int price;
     private byte discountPercentage;
     private int priceWithDiscount;
-
     public DiscountedProduct(String name, int price, byte discountPercentage) {
         super(name);
         if (price <= 0) {
