@@ -2,70 +2,83 @@ package org.skypro.skyshop;
 
 import org.skypro.skyshop.basket.ProductBasket;
 import org.skypro.skyshop.product.Product;
-
+import org.skypro.skyshop.product.SimpleProduct;
+import org.skypro.skyshop.product.DiscountedProduct;
+import org.skypro.skyshop.product.FixPriceProduct;
+import org.skypro.skyshop.search.BestResultNotFound;
+import org.skypro.skyshop.search.SearchEngine;
+import org.skypro.skyshop.search.Searchable;
+import org.skypro.skyshop.website.Article;
 public class App {
     public static void main(String[] args) {
+        //Исключения в Java
+        System.out.println("Exception");
+        try {
+            Product apple2 = new DiscountedProduct("Яблоко", 120, (byte) -1);
+        } catch (IllegalArgumentException e) {
+            System.out.println("В цену товара или процент скидки указаны недопустимое число");
+        }
+        System.out.println(" ");
+        Product milk1 = new FixPriceProduct("Моё");
+        Product melon1 = new SimpleProduct("Арбуз", 250);
+        Product candy1 = new SimpleProduct("Шипучка", 15);
+        Product petFood1 = new DiscountedProduct("kitekat", 350, (byte) 20);
+        Product chocolate1 = new DiscountedProduct("AlpenGold", 210, (byte) 15);
+        Product candy2 = new SimpleProduct("Toffie", 20);
         ProductBasket basket = new ProductBasket();
-
-        Product apple = new Product("Яблоко", 230);
-        Product bread = new Product("Хлеб", 56);
-        Product milk = new Product("Молоко", 125);
-        Product cheese = new Product("Сыр", 1280);
-        Product butter = new Product("Масло", 119);
-        Product banana = new Product("Банан", 350);
-
-        System.out.println("Task 1. Добавление продуктов в корзину:");
-        basket.addProduct(apple);
-        basket.addProduct(bread);
-        basket.addProduct(milk);
-        basket.addProduct(cheese);
-        basket.addProduct(butter);
-        System.out.println("   Добавлено 5 продуктов");
-
-        System.out.print("Task 2. Попытка добавления в заполненную корзину: ");
-        basket.addProduct(banana);
-
-        System.out.println("Task 3. Содержимое корзины с товарами:");
-        basket.printBasketContents();
-        System.out.println();
-
-        System.out.println("Task 4. Общая стоимость корзины:");
-        int totalCost = basket.getTotalCost();
-        System.out.println("   Общая стоимость: " + totalCost + " руб.");
-        System.out.println();
-
-        System.out.println("Task 5. Поиск существующего товара:");
-        boolean hasApple = basket.containsProduct("Яблоко");
-        boolean hasBread = basket.containsProduct("Хлеб");
-        System.out.println("   Яблоко в корзине: " + hasApple);
-        System.out.println("   Хлеб в корзине: " + hasBread);
-        System.out.println();
-
-        System.out.println("Task 6. Поиск отсутствующего товара:");
-        boolean hasBanana = basket.containsProduct("Банан");
-        boolean hasOrange = basket.containsProduct("Апельсин");
-        System.out.println("   Банан в корзине: " + hasBanana);
-        System.out.println("   Апельсин в корзине: " + hasOrange);
-        System.out.println();
-
-        System.out.println("Task 7. Очистка корзины:");
-        basket.clearBasket();
-        System.out.println("   Корзина очищена");
-        System.out.println("   Количество продуктов после очистки: " + basket.getProductCount());
-        System.out.println();
+        basket.addProductToBasket(milk1);
+        basket.addProductToBasket(melon1);
+        basket.addProductToBasket(candy1);
+        basket.addProductToBasket(petFood1);
+        basket.addProductToBasket(chocolate1);
+        basket.addProductToBasket(candy2);
+        System.out.println(" ");
+        System.out.println(basket.checkProductExist(candy2.getName()));
+        System.out.println(basket.checkProductExist(candy1.getName()));
+        System.out.println(" ");
+        basket.listBasket();
+        basket.emptyBasket();
+        basket.addProductToBasket(candy2);
+        System.out.println(" ");
+        basket.listBasket();
+        System.out.println(" ");
 
 
-        System.out.println("Task 8. Содержимое пустой корзины:");
-        basket.printBasketContents();
-        System.out.println();
+        System.out.println("ООП. Полиморфизм. Интерфейсы");
 
-        System.out.println("Task 9. Стоимость пустой корзины:");
-        int emptyCost = basket.getTotalCost();
-        System.out.println("   Стоимость пустой корзины: " + emptyCost + " руб.");
-        System.out.println();
+        SearchEngine searchEngine = new SearchEngine(8);
 
-        System.out.println("Task 10. Поиск в пустой корзине:");
-        boolean searchInEmpty = basket.containsProduct("Яблоко");
-        System.out.println("   Поиск 'Яблоко' в пустой корзине: " + searchInEmpty);
+        Article article1 = new Article("Что-то о производителей продуктов", "Текст о производителей продуктов");
+        Article article2 = new Article("Что-то о продуктах", "Текст о продуктах");
+
+        searchEngine.add(milk1);
+        searchEngine.add(candy1);
+        searchEngine.add(melon1);
+        searchEngine.add(petFood1);
+        searchEngine.add(chocolate1);
+        searchEngine.add(candy2);
+        searchEngine.add(article1);
+        searchEngine.add(article2);
+        System.out.println(" ");
+        Searchable[] searchables = searchEngine.search("а");
+        for (Searchable searchable : searchables) {
+            if (searchable != null) {
+                System.out.println(searchable.getStringRepresentation());
+            }
+        }
+        System.out.println(" ");
+        System.out.println(milk1.getStringRepresentation());
+        System.out.println(" ");
+        try {
+            System.out.println(searchEngine.getSearchTerm("о").getStringRepresentation());
+        } catch (BestResultNotFound e) {
+            System.out.println("Не было найдено лучшего результата по Вашему запросу !");
+        }
+        System.out.println(" ");
+        try {
+            System.out.println(searchEngine.getSearchTerm("Матрас").getStringRepresentation());
+        } catch (BestResultNotFound e) {
+            System.out.println("Не было найдено лучшего результата по Вашему запросу !");
+        }
     }
 }

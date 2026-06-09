@@ -1,26 +1,45 @@
 package org.skypro.skyshop.product;
 
-public class Product {
-    private String nameProduct;
-    private int priceProduct;
+import org.skypro.skyshop.search.Searchable;
 
-    public Product(String nameProduct, int priceProduct) {
-        if (nameProduct == null || nameProduct.trim().isEmpty()) {
-            throw new IllegalArgumentException("Имя продукта не должно быть пустым.");
+public abstract class Product implements Searchable {
+    protected String name;
+    public Product(String name) {
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Название продукта должно быть указано!");
         }
-        if (priceProduct < 0) {
-            throw new IllegalArgumentException("Цена не должна быть отрицательной.");
-        }
-
-        this.nameProduct = nameProduct;
-        this.priceProduct = priceProduct;
+        this.name = name;
     }
 
-    public String getNameProduct() {
-        return nameProduct;
+    public int getPrice() {
+        return 0;
     }
 
-    public int getPriceProduct() {
-        return priceProduct;
+    public String getName() {
+        return name;
+    }
+
+    @Override
+    public String toString() {
+        return "Продукт: " + name;
+    }
+
+    public boolean isSpecial() {
+        return false;
+    }
+
+    @Override
+    public String searchTerm() {
+        return name;
+    }
+
+    @Override
+    public String searchTypeContent() {
+        return "PRODUCT";
+    }
+
+    @Override
+    public String searchNameContent() {
+        return name;
     }
 }
