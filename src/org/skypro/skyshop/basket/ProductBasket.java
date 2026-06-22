@@ -2,68 +2,64 @@ package org.skypro.skyshop.basket;
 
 import org.skypro.skyshop.product.Product;
 
+import java.util.*;
+
 public class ProductBasket {
-    private Product[] products;
-    private int productCount;
+    private final LinkedList<Product> basket = new LinkedList<>();
 
-    public ProductBasket() {
-        this.products = new Product[5];
-        this.productCount = 0;
+
+    public void addProductToBasket(Product product) {
+        basket.add(product);
     }
 
-    public void addProduct(Product product) {
-        if (product == null) {
-            throw new IllegalArgumentException("Продукт не может быть null.");
+    public int totalCost() {
+        int totalCost = 0;
+        for (Product product : basket) {
+            if (product != null) {
+                totalCost += product.getPrice();
+            }
         }
-        if (productCount >= products.length) {
-            System.out.println("Невозможно добавить продукт.");
-            return;
-        }
-        products[productCount] = product;
-        productCount++;
+        return totalCost;
     }
 
-    public boolean containsProduct(String productName) {
-        if (productName == null || productName.trim().isEmpty()) {
-            return false;
+    public void listBasket() {
+        for (Product slot : basket) {
+            if (slot != null) {
+                System.out.println(slot);
+            }
         }
-        for (int i = 0; i < productCount; i++) {
-            if (products[i].getNameProduct().equalsIgnoreCase(productName.trim())) {
+        System.out.println("Итого: " + this.totalCost());
+        byte specialProducts = 0;
+        for (Product slot : basket) {
+            if (slot != null && slot.isSpecial()) {
+                specialProducts++;
+            }
+        }
+        System.out.println("Специальных товаров: " + specialProducts);
+    }
+
+    public boolean checkProductExist(String name) {
+        for (Product product : basket) {
+            if (product != null && product.getName().equals(name)) {
                 return true;
             }
         }
         return false;
     }
-
-    public void printBasketContents() {
-        if (productCount == 0) {
-            System.out.println("В корзине пусто.");
-            return;
-        }
-        for (int i = 0; i < productCount; i++) {
-            Product product = products[i];
-            System.out.println(product.getNameProduct() + ": " + product.getPriceProduct());
-        }
-        System.out.println("Итого: " + getTotalCost());
+    public void emptyBasket() {
+        basket.clear();
     }
 
-    public void clearBasket() {
-        for (int i = 0; i < products.length; i++) {
-            products[i] = null;
+    public LinkedList<Product> removeProductFromBasket(String product) {
+        Iterator<Product> iterator = basket.iterator();
+        LinkedList<Product> deletedProducts = new LinkedList<>();
+        while (iterator.hasNext()) {
+            Product element = iterator.next();
+            if (element.getName().equals(product)) {
+                iterator.remove();
+                deletedProducts.add(element);
+            }
         }
-        productCount = 0;
+        return deletedProducts;
     }
-
-    public int getTotalCost() {
-        int total = 0;
-        for (int i = 0; i < productCount; i++) {
-            total += products[i].getPriceProduct();
-        }
-        return total;
-    }
-
-    public int getProductCount() {
-        return productCount;
-    }
-
 }
