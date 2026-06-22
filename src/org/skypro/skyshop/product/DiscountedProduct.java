@@ -14,6 +14,9 @@ public class DiscountedProduct extends Product{
         if (discountPercentage < 0 || discountPercentage > 100) {
             throw new IllegalArgumentException("Процент не может выходить за пределы от 0 до 100 включительно!");
         }
+        if (discountPercentage < 0 || discountPercentage > 100) {
+            throw new IllegalArgumentException("Процент не может выходить за пределы от 0 до 100 включительно!");
+        }
         this.price = price;
         this.discountPercentage = discountPercentage;
     }
