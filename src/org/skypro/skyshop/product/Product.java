@@ -5,7 +5,7 @@ import org.skypro.skyshop.search.Searchable;
 public abstract class Product implements Searchable {
     private String name;
 
-    public Product() {
+    public Product(String name) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Название продукта не может быть пустым или null");
         }
@@ -14,6 +14,19 @@ public abstract class Product implements Searchable {
 
     public String getName() {
         return name;
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        if (this == object) return true;
+        if (object == null || getClass() != object.getClass()) return false;
+        Product product = (Product) object;
+        return name != null ? name.equals(product.name) : product.name == null;
+    }
+
+    @Override
+    public int hashCode() {
+        return name != null ? name.hashCode() : 0;
     }
 
     @Override
@@ -37,3 +50,4 @@ public abstract class Product implements Searchable {
 
     public abstract String getContactType();
 }
+
