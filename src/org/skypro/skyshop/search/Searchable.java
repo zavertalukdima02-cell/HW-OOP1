@@ -1,12 +1,22 @@
 package org.skypro.skyshop.search;
+
 public interface Searchable {
-    String searchTerm();
+    String getSearchTerm();
+    String getContentType();
+    String getName();
+    int getPrice();
+    boolean isSpecial();
 
-    String searchTypeContent();
+    default String getStringRepresentation() {
+        return getName() + " - " + getContentType();
+    }
 
-    String searchNameContent();
-
-    default String getStringRepresentation(){
-        return "Имя: " + searchNameContent() + " Тип: " + searchTypeContent();
+    default boolean matches(String query) {
+        if (query == null) {
+            return false;
+        }
+        String lowerQuery = query.toLowerCase();
+        String representation = getStringRepresentation().toLowerCase();
+        return representation.contains(lowerQuery);
     }
 }

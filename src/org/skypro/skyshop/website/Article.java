@@ -1,31 +1,35 @@
-package org.skypro.skyshop.website;
-import org.skypro.skyshop.search.Searchable;
+package org.skypro.skyshop.product;
 
-public class Article implements Searchable{
-    private final String articleName;
-    private final String articleText;
-    public Article(String articleName, String articleText) {
-        this.articleName = articleName;
-        this.articleText = articleText;
-    }
+import org.skypro.skyshop.search.Searchable;
+public record Article(String title, String text) implements Searchable {
 
     @Override
     public String toString() {
-        return articleName + " " + articleText;
+        return title + "." + text;
     }
 
     @Override
-    public String searchTerm() {
-        return this.toString();
+    public String getSearchTerm() {
+        return title + " " + text;
     }
 
     @Override
-    public String searchTypeContent() {
+    public String getContentType() {
         return "ARTICLE";
     }
 
     @Override
-    public String searchNameContent() {
-        return articleName;
+    public String getName() {
+        return title;
+    }
+
+    @Override
+    public int getPrice() {
+        return 0;
+    }
+
+    @Override
+    public boolean isSpecial() {
+        return false;
     }
 }

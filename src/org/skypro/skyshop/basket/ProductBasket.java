@@ -2,64 +2,69 @@ package org.skypro.skyshop.basket;
 
 import org.skypro.skyshop.product.Product;
 
-import java.util.*;
+import java.util.Map;
+import java.util.HashMap;
+import java.util.ArrayList;
+import java.util.List;
 
 public class ProductBasket {
-    private final LinkedList<Product> basket = new LinkedList<>();
+    private final Map<String, List<Product>> productsMap = new HashMap<>();
 
-
-    public void addProductToBasket(Product product) {
-        basket.add(product);
+    public void addProduct(Product product) {
+        if (product == null) {
+            return;
+        }
+        String name = product.getName();
+        if (productsMap.containsKey(name)) {
+            productsMap.get(name).add(product);
+        } else {
+            List<Product> list = new ArrayList<>();
+            list.add(product);
+            productsMap.put(name, list);
+        }
     }
 
-    public int totalCost() {
-        int totalCost = 0;
-        for (Product product : basket) {
-            if (product != null) {
-                totalCost += product.getPrice();
+    public int getTotalCost() {
+        int total = 0;
+        for (List<Product> list : productsMap.values()) {
+            for (Product p : list) {
+                total += p.getPrice();
             }
         }
-        return totalCost;
+        return total;
     }
 
-    public void listBasket() {
-        for (Product slot : basket) {
-            if (slot != null) {
-                System.out.println(slot);
-            }
-        }
-        System.out.println("Итого: " + this.totalCost());
-        byte specialProducts = 0;
-        for (Product slot : basket) {
-            if (slot != null && slot.isSpecial()) {
-                specialProducts++;
-            }
-        }
-        System.out.println("Специальных товаров: " + specialProducts);
+    public boolean containsProduct(String name) {
+        return productsMap.containsKey(name);
     }
 
-    public boolean checkProductExist(String name) {
-        for (Product product : basket) {
-            if (product != null && product.getName().equals(name)) {
-                return true;
+    public void printBasket() {
+        if (productsMap.isEmpty()) {
+            System.out.println("Корзина пуста");
+            return;
+        }
+
+        int totalPrice = 0;
+        int specialCount = 0;
+        for (Map.Entry<String, List<Product>> entry : productsMap.entrySet()) {
+            for (Product p : entry.getValue()) {
+                System.out.println(p);
+                totalPrice += p.getPrice();
+                if (p.isSpecial()) {
+                    specialCount++;
+                }
             }
         }
-        return false;
-    }
-    public void emptyBasket() {
-        basket.clear();
+
+        System.out.println("Итого: " + totalPrice);
+        System.out.println("Специальных товаров: " + specialCount);
     }
 
-    public LinkedList<Product> removeProductFromBasket(String product) {
-        Iterator<Product> iterator = basket.iterator();
-        LinkedList<Product> deletedProducts = new LinkedList<>();
-        while (iterator.hasNext()) {
-            Product element = iterator.next();
-            if (element.getName().equals(product)) {
-                iterator.remove();
-                deletedProducts.add(element);
-            }
-        }
-        return deletedProducts;
+    public List<Product> getProductsByName(String name) {
+        return productsMap.getOrDefault(name, new ArrayList<>());
+    }
+
+    public List<Product> removeProductsByName(String name) {
+        return productsMap.remove(name);
     }
 }

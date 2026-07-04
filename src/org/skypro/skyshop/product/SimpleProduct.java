@@ -1,14 +1,24 @@
 package org.skypro.skyshop.product;
 
-public class SimpleProduct extends Product{
-    private int price;
+public class SimpleProduct extends Product {
 
-    public SimpleProduct(String name, int price) {
-        super(name);
-        if (price <= 0) {
-            throw new IllegalArgumentException("Цена не может быть отрицательной или равна 0!");
+    private final String name;
+    private final int price;
+
+    public SimpleProduct(String name, int price){
+        super();
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("Название продукта не может быть пустым");
         }
+        if (price <= 0) {
+            throw new IllegalArgumentException("Цена должна быть положительной");
+        }
+        this.name = name;
         this.price = price;
+    }
+    @Override
+    public String getName() {
+        return name;
     }
 
     @Override
@@ -18,11 +28,21 @@ public class SimpleProduct extends Product{
 
     @Override
     public String toString() {
-        return super.getName() + ": " + price;
+        return getName() + ": " + getPrice();
     }
 
     @Override
     public boolean isSpecial() {
         return false;
+    }
+
+    @Override
+    public String getContactType() {
+        return "";
+    }
+
+    @Override
+    public String getStringRepresentation() {
+        return ("Продукт: " + name + ", Цена: " + price + " руб.");
     }
 }

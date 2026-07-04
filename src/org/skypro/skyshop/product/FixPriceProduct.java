@@ -1,10 +1,10 @@
 package org.skypro.skyshop.product;
 
-public class FixPriceProduct extends Product{
+public class FixPriceProduct extends Product {
+    private static final int FIXED_PRICE = 5000;
 
-    private static final int FIXED_PRICE = 100;
     public FixPriceProduct(String name) {
-        super(name);
+        super();
     }
 
     @Override
@@ -14,11 +14,17 @@ public class FixPriceProduct extends Product{
 
     @Override
     public String toString() {
-        return super.getName() + ": Фиксированная цена " + FIXED_PRICE;
+        return getName() + ": Фиксированная цена " + FIXED_PRICE;
     }
 
     @Override
     public boolean isSpecial() {
         return true;
     }
+
+    @Override
+    public String getContactType() {
+        return "";
+    }
 }
+

@@ -3,16 +3,13 @@ package org.skypro.skyshop.product;
 import org.skypro.skyshop.search.Searchable;
 
 public abstract class Product implements Searchable {
-    protected String name;
-    public Product(String name) {
+    private String name;
+
+    public Product() {
         if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("Название продукта должно быть указано!");
+            throw new IllegalArgumentException("Название продукта не может быть пустым или null");
         }
         this.name = name;
-    }
-
-    public int getPrice() {
-        return 0;
     }
 
     public String getName() {
@@ -20,26 +17,23 @@ public abstract class Product implements Searchable {
     }
 
     @Override
-    public String toString() {
-        return "Продукт: " + name;
-    }
-
-    public boolean isSpecial() {
-        return false;
+    public String getSearchTerm() {
+        return getName();
     }
 
     @Override
-    public String searchTerm() {
-        return name;
-    }
-
-    @Override
-    public String searchTypeContent() {
+    public String getContentType() {
         return "PRODUCT";
     }
 
     @Override
-    public String searchNameContent() {
-        return name;
+    public String getStringRepresentation() {
+        return getName() + " - " + getContactType();
     }
+
+    public abstract int getPrice();
+
+    public abstract boolean isSpecial();
+
+    public abstract String getContactType();
 }

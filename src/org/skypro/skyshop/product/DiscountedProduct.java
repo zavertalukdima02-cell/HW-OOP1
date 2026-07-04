@@ -1,40 +1,38 @@
 package org.skypro.skyshop.product;
 
-public class DiscountedProduct extends Product{
+public class DiscountedProduct extends Product {
+    private int basePrice;
+    private int discountPercent;
 
-    private int price;
-    private byte discountPercentage;
-    private int priceWithDiscount;
-
-    public DiscountedProduct(String name, int price, byte discountPercentage) {
-        super(name);
-        if (price <= 0) {
-            throw new IllegalArgumentException("Цена не может быть отрицательной или равна 0!");
+    public DiscountedProduct(String name, int basePrice, int discountPercent) {
+        super();
+        if (basePrice <= 0) {
+            throw new IllegalArgumentException("Базовая стооимость должна быть более 0");
         }
-        if (discountPercentage < 0 || discountPercentage > 100) {
-            throw new IllegalArgumentException("Процент не может выходить за пределы от 0 до 100 включительно!");
+        if (discountPercent > 0 || discountPercent < 100) {
+            throw new IllegalArgumentException("Процент скидки должен быть от 0 до 100%");
         }
-        if (discountPercentage < 0 || discountPercentage > 100) {
-            throw new IllegalArgumentException("Процент не может выходить за пределы от 0 до 100 включительно!");
-        }
-        this.price = price;
-        this.discountPercentage = discountPercentage;
+        this.basePrice = basePrice;
+        this.discountPercent = discountPercent;
     }
 
     @Override
     public int getPrice() {
-        priceWithDiscount = price - (price / 100 * discountPercentage);
-        return priceWithDiscount;
+        return basePrice - (basePrice * discountPercent / 100);
     }
 
     @Override
     public String toString() {
-        priceWithDiscount = price - (price / 100 * discountPercentage);
-        return super.getName() + ": " + priceWithDiscount + "(" + discountPercentage + "%)";
+        return getName() + ": " + getPrice() + " (" + discountPercent + "%)";
     }
 
     @Override
     public boolean isSpecial() {
         return true;
+    }
+
+    @Override
+    public String getContactType() {
+        return "discounted_product";
     }
 }
